@@ -2,6 +2,7 @@ package com.arpitco.question_service.controller;
 
 import java.util.List;
 
+import org.springframework.core.env.Environment;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -14,34 +15,35 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
 
 import com.arpitco.question_service.model.Question;
 import com.arpitco.question_service.model.QuestionResponse;
 import com.arpitco.question_service.model.QuestionWrapper;
 import com.arpitco.question_service.service.QuestionService;
 
-// @Controller
-@RestController
+@Controller
 @RequestMapping("/question")
 public class QuestionController {
 
   @Autowired
   QuestionService questionService;
 
-  // @ResponseBody
+  @Autowired
+  Environment environment;
+
+  @ResponseBody
   @GetMapping("/allQuestions")
   public ResponseEntity<List<Question>> getAllQuestions() {
     return questionService.getAllQuestions();
   }
 
-  // @ResponseBody
+  @ResponseBody
   @GetMapping("/category/{category}")
   public List<Question> getQuestionsByCategory(@PathVariable String category) {
     return questionService.getQuestionsByCategory(category);
   }
 
-  // @ResponseBody
+  @ResponseBody
   @PostMapping("/addQuestion")
   public ResponseEntity<Question> addQuestion(Question q) {
     return questionService.addQuestion(q);
@@ -63,20 +65,21 @@ public class QuestionController {
   // getQuestions (questionId)
   // getScore
 
-  // @ResponseBody
+  @ResponseBody
   @GetMapping("/generate")
   public ResponseEntity<List<Integer>> getQuestionsForQuiz(@RequestParam String categoryName,
       @RequestParam Integer noOfQuestions) {
     return questionService.getQuestionsForQuiz(categoryName, noOfQuestions);
   }
 
-  // @ResponseBody
+  @ResponseBody
   @PostMapping("/getQuestions")
   public ResponseEntity<List<QuestionWrapper>> getQuestionsFromId(@RequestBody List<Integer> questionIds) {
+    System.out.println(environment.getProperty("local.server.port"));
     return questionService.getQuestionsFromId(questionIds);
   }
 
-  // @ResponseBody
+  @ResponseBody
   @PostMapping("/getScore")
   public ResponseEntity<Integer> getScore(@RequestBody List<QuestionResponse> responses) {
     return questionService.getScore(responses);

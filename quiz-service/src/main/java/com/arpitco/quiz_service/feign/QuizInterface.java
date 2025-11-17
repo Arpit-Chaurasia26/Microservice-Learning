@@ -15,17 +15,14 @@ import com.arpitco.quiz_service.model.QuestionWrapper;
 @FeignClient("QUESTION-SERVICE")
 public interface QuizInterface {
 
-  // @ResponseBody
-  @GetMapping("question/generate")
+  @GetMapping("/question/generate")
   public ResponseEntity<List<Integer>> getQuestionsForQuiz(@RequestParam String categoryName,
       @RequestParam Integer noOfQuestions);
 
-  // @ResponseBody
-  @PostMapping("question/getQuestions")
+  @PostMapping("/question/getQuestions")
   public ResponseEntity<List<QuestionWrapper>> getQuestionsFromId(@RequestBody List<Integer> questionIds);
 
-  // @ResponseBody
-  @PostMapping("question/getScore")
+  @PostMapping("/question/getScore")
   public ResponseEntity<Integer> getScore(@RequestBody List<QuestionResponse> responses);
 
 }

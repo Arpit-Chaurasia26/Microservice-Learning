@@ -1,8 +1,6 @@
 package com.arpitco.quiz_service.service;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -38,31 +36,12 @@ public class QuizService {
   }
 
   public ResponseEntity<List<QuestionWrapper>> getQuizQuestions(Integer id) {
-    // Optional<Quiz> quiz = quizRepo.findById(id);
-    List<QuestionWrapper> quizQuestions = new ArrayList<>();
-    // for (Question q : quiz.get().getQuestions()) {
-    // quizQuestions.add(new QuestionWrapper(q.getId(), q.getQuestion_title(),
-    // q.getOption1(), q.getOption2(),
-    // q.getOption3(), q.getOption4()));
-    // }
-    return new ResponseEntity<>(quizQuestions, HttpStatus.OK);
+    Quiz quiz = quizRepo.findById(id).get();
+    return quizInterface.getQuestionsFromId(quiz.getQuestionIds());
   }
 
-  public ResponseEntity<String> calculateResult(Integer id, List<QuestionResponse> questionResponses) {
-    Optional<Quiz> quiz = quizRepo.findById(id);
-    int score = 0;
-    int total = questionResponses.size();
-    // for (Question q : quiz.get().getQuestions()) {
-    // for (QuestionResponse qres : questionResponses) {
-    // if (q.getId() == qres.getId()) {
-    // if (q.getRight_answer().equals(qres.getResponse())) {
-    // score++;
-    // }
-    // break;
-    // }
-    // }
-    // }
-    return new ResponseEntity<>("Correct ans: " + score + " out of Total Questions: " + total, HttpStatus.OK);
+  public ResponseEntity<Integer> calculateResult(Integer id, List<QuestionResponse> questionResponses) {
+    return quizInterface.getScore(questionResponses);
   }
 
 }
